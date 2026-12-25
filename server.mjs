@@ -9,6 +9,8 @@ const preferredPort = Number.parseInt(process.env.PORT || "8080", 10);
 const maxPortAttempts = 20;
 
 const contentTypes = {
+  ".json": "application/json; charset=utf-8",
+  ".woff2": "font/woff2",
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -32,7 +34,7 @@ function createAppServer() {
   }
 
   response.writeHead(200, {
-    "Cache-Control": pathname === "/" ? "no-store" : "public, max-age=300",
+    "Cache-Control": pathname === "/" || pathname === "/maintenance.json" ? "no-store" : "public, max-age=300",
     "Content-Type": contentTypes[extname(filePath)] || "application/octet-stream",
     "X-Content-Type-Options": "nosniff"
   });
@@ -68,7 +70,7 @@ function listen(port, attempt) {
 function resolveFile(pathname) {
   const candidate = pathname === "/" || pathname === "/index.html"
     ? join(root, "docs", "index.html")
-    : pathname.startsWith("/assets/")
+    : pathname === "/maintenance.json" || pathname.startsWith("/assets/")
       ? join(root, "docs", pathname)
       : pathname.startsWith("/logo/")
         ? join(root, "docs", pathname)

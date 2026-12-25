@@ -1,32 +1,58 @@
-# STACloud Maintenance
+# STA Cloud Status & Maintenance V2.0
 
-Trang thong bao bao tri cho STACloud.
+Trang tĩnh tại https://maintain.stacloud.eu.cc/ chạy trên GitHub Pages. Không cần API, token hay VPS.
 
-## Chay bang Node.js
+## Cập nhật trạng thái
 
-```bash
-npm run dev
+1. Mở [docs/maintenance.json](https://github.com/STA-Cloud-Dev/STACloud_Maintain/edit/main/docs/maintenance.json) trên nhánh `main`.
+2. Sửa trạng thái tổng thể và từng dịch vụ, lưu commit lên `main`. File công khai, chỉ ghi thông tin dành cho khách hàng.
+3. Kiểm tra [Actions](https://github.com/STA-Cloud-Dev/STACloud_Maintain/actions). Workflow kiểm tra cấu hình trước khi phát hành thư mục `docs/`. Nếu lỗi, sửa JSON và push lại.
+
+Trang đang mở đọc GitHub Raw mỗi 30 giây, khi quay lại tab hoặc khi bấm **Kiểm tra lại**. Bộ nhớ đệm GitHub có thể làm thay đổi xuất hiện muộn hơn. Nếu không đọc được Raw khi mở, trang dùng bản Pages và cảnh báo. Nếu đã nhận dữ liệu trực tiếp, trang giữ bản hợp lệ gần nhất khi gặp lỗi. Trạng thái do quản trị viên khai báo, trang không thăm dò máy chủ.
+
+| Giá trị | Ý nghĩa |
+| --- | --- |
+| `operational` | Hoạt động |
+| `maintenance` | Đang bảo trì |
+| `degraded` | Hiệu năng giảm |
+| `outage` | Gián đoạn |
+| `unknown` | Chưa xác định |
+
+Ví dụ khi bảo trì (thay thời gian và tình trạng bằng thông tin thực tế)
+
+```json
+{
+  "status": "maintenance",
+  "updatedAt": "2030-01-01T09:00:00+07:00",
+  "eta": "2030-01-01T10:00:00+07:00",
+  "autoRedirect": true,
+  "message": {
+    "vi": "Portal đang được nâng cấp.",
+    "en": "The Portal is being upgraded."
+  },
+  "services": {
+    "Website": "operational",
+    "Portal": "maintenance",
+    "Hosting": "operational",
+    "Database": "unknown",
+    "API": "unknown",
+    "Billing": "unknown"
+  },
+  "timeline": [
+    {
+      "at": "2030-01-01T09:00:00+07:00",
+      "vi": "Bắt đầu nâng cấp Portal.",
+      "en": "Portal upgrade started."
+    }
+  ]
+}
 ```
 
-Mac dinh trang chay tai `http://localhost:8080`. Neu port `8080` dang ban,
-server se tu thu cac port tiep theo nhu `8081`, `8082`.
+- Giữ đủ các trường. Có thể thêm, bớt dịch vụ, giữ nguyên tên `Portal`. Nhật ký sắp xếp mới nhất trước. Dùng `[]` khi chưa có mục nào.
+- `message: null` dùng nội dung mặc định. `eta` và `updatedAt` nhận `null` hoặc giờ ISO có múi giờ như mẫu. Hết giờ dự kiến không tự đổi trạng thái.
+- Khi hoàn tất, đổi `status`, `services.Portal` và các dịch vụ đã khôi phục thành `operational`, đặt `eta` và `message` về `null`, cập nhật nhật ký và `updatedAt`.
+- Nếu `autoRedirect` là `true`, tab đang hiển thị chuyển tới Portal sau 5 giây khi trạng thái tổng chuyển từ bảo trì, gián đoạn hoặc suy giảm sang hoạt động và Portal cũng hoạt động. Có thể hủy. Mở trang đã hoạt động sẽ không tự chuyển. Thông báo chỉ hoạt động khi tab còn mở và trình duyệt cho phép.
 
-Co the doi port bang PowerShell:
+## Kiểm tra trên máy
 
-```powershell
-$env:PORT = "8081"
-npm run dev
-```
-
-## Chay bang Go
-
-```bash
-npm run go:dev
-```
-
-Lenh Go yeu cau moi truong da cai Go 1.22 tro len.
-
-## GitHub Pages
-
-Trang tĩnh được đặt tại `docs/` để GitHub Pages có thể publish trực tiếp từ
-nhánh `main` và thư mục `/docs`, không cần GitHub Actions.
+Chạy `npm run check` với Node.js 22+ và `npm run dev`, mở http://localhost:8080/. Local đọc trực tiếp file trong docs. Có thể dùng `go run .` với Go 1.22+. Font Be Vietnam Pro đi kèm giấy phép OFL trong docs/assets.

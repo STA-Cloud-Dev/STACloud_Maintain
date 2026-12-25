@@ -1,0 +1,16 @@
+{
+  "status": "maintenance",
+  "updatedAt": null,
+  "eta": null,
+  "autoRedirect": true,
+  "message": null,
+  "services": {
+    "Website": "maintenance",
+    "Portal": "unknown",
+    "Hosting": "unknown",
+    "Database": "unknown",
+    "API": "unknown",
+    "Billing": "unknown"
+  },
+  "timeline": []
+}

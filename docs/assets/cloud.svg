@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330">
+  <defs>
+    <linearGradient id="top" x2=".8" y2="1">
+      <stop stop-color="#3378cf"/><stop offset="1" stop-color="#112857"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#123982"/><stop offset=".49" stop-color="#2453a0"/><stop offset=".5" stop-color="#10295b"/><stop offset="1" stop-color="#081c43"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".65" y2="1">
+      <stop stop-color="#f2ffff"/><stop offset=".45" stop-color="#79edff"/><stop offset="1" stop-color="#2782ff"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 20 40 0 80 20 40 40Z" fill="none" stroke="#639cff" opacity=".26"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="mask"><ellipse cx="250" cy="200" rx="255" ry="134" fill="url(#fade)"/></mask>
+    <filter id="blur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="15"/></filter>
+    <g id="rack" stroke="#549fff" stroke-linejoin="round">
+      <path d="M-106 0v24q0 4 6 7l93 46q7 3 14 0l93-46q6-3 6-7V0" fill="url(#side)"/>
+      <path d="M-101-5-8-51q8-4 16 0l93 46q10 5 0 10L8 51q-8 4-16 0L-101 5q-10-5 0-10Z" fill="url(#top)"/>
+      <path d="M-90 21l35 17M-44 43l5 2M-29 50l5 2" stroke="#72faff" stroke-linecap="round" stroke-width="4"/>
+      <path d="M34 45 88 18" stroke="#071948" stroke-width="6"/>
+      <path d="M34 45 68 28" stroke="#51caff" stroke-width="3"/>
+    </g>
+    <path id="cloud" d="M-59 0a32 32 0 0 1-3-64A47 47 0 0 1 29-78a31 31 0 0 1 42 24A28 28 0 0 1 64 0Z"/>
+    <g id="node"><path d="M-14 0 0-7 14 0v7L0 14-14 7Z" fill="#204ca3" stroke="#64b9ff"/><path d="M-14 0 0-7 14 0 0 7Z" fill="#76edff"/></g>
+  </defs>
+  <path fill="url(#grid)" mask="url(#mask)" d="M0 60h500v270H0z"/>
+  <g fill="none" stroke="#438dff" stroke-width="1.5">
+    <path id="wire" d="M42 180 151 235 250 185 349 235 458 180M97 286l72-36m162 0 72 36M77 125l115 58m116 0 115-58"/>
+    <use href="#wire" stroke="#7ffaff" stroke-dasharray="12 85" class="flow"/>
+  </g>
+  <style>@media(prefers-reduced-motion:no-preference){.flow{animation:move 3s linear infinite}@keyframes move{to{stroke-dashoffset:-97}}}</style>
+  <use href="#node" x="42" y="180"/><use href="#node" x="458" y="180"/><use href="#node" x="97" y="286"/><use href="#node" x="403" y="286"/>
+  <use href="#node" x="77" y="125"/><use href="#node" x="423" y="125"/>
+  <g transform="translate(250 0)">
+    <ellipse cy="241" rx="110" ry="46" fill="#006bff" opacity=".6" filter="url(#blur)"/>
+    <use href="#rack" y="219"/><use href="#rack" y="183"/><use href="#rack" y="147"/>
+    <ellipse cy="149" rx="70" ry="20" fill="#00caff" filter="url(#blur)"/>
+    <path d="M-52 101v50M52 101v50M0 110v64" stroke="#72faff" stroke-dasharray="4 4"/>
+    <use href="#cloud" y="132" filter="url(#blur)" fill="#248eff"/>
+    <use href="#cloud" x="6" y="128" fill="#125de2" stroke="#58caff" stroke-width="2"/>
+    <use href="#cloud" y="119" fill="url(#sky)" stroke="#ceffff" stroke-width="2"/>
+    <path d="M0 98V51m-19 19L0 51l19 19" fill="none" stroke="#efffff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

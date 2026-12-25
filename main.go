@@ -19,6 +19,10 @@ func main() {
 	docsFS := mustSub(siteFiles, "docs")
 
 	mux := http.NewServeMux()
+	mux.HandleFunc("/maintenance.json", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		http.ServeFileFS(w, r, docsFS, "maintenance.json")
+	})
 	mux.Handle("/assets/", withHeaders(http.FileServer(http.FS(docsFS))))
 	mux.Handle("/logo/", withHeaders(http.FileServer(http.FS(docsFS))))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {

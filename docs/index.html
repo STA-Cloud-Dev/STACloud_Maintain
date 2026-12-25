@@ -1,240 +1,68 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>STACloud | Website đang bảo trì</title>
-    <meta name="description" content="STACloud đang bảo trì website và sẽ mở lại sau.">
-    <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" href="logo/iconSTACloud.png" type="image/png">
-    <link rel="preload" href="logo/logoSTACloud.png" as="image">
-    <link rel="stylesheet" href="assets/styles.20261021.css">
-  </head>
-  <body>
-    <div class="page-shell">
-      <span class="background-mesh" aria-hidden="true"></span>
-      <span class="background-grid" aria-hidden="true"></span>
-      <span class="background-beam background-beam-one" aria-hidden="true"></span>
-      <span class="background-beam background-beam-two" aria-hidden="true"></span>
-      <span class="background-circuit" aria-hidden="true"></span>
-      <span class="background-ring background-ring-one" aria-hidden="true"></span>
-      <span class="background-ring background-ring-two" aria-hidden="true"></span>
-      <span class="background-scanline" aria-hidden="true"></span>
-      <span class="beach-sun" aria-hidden="true"></span>
-      <span class="beach-clouds" aria-hidden="true"></span>
-      <span class="sea-shimmer" aria-hidden="true"></span>
-      <span class="beach-shore" aria-hidden="true"></span>
-      <span class="rain-ripples" aria-hidden="true"></span>
-      <span class="spring-rain" aria-hidden="true"></span>
-      <span class="falling-leaves" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-
-      <header class="topbar" aria-label="STACloud">
-        <a class="brand" href="./" aria-label="Trang bảo trì STACloud" data-i18n-aria="brandAria">
-          <span class="brand-mark">
-            <img src="logo/logoSTACloud.png" alt="STACloud">
-          </span>
-          <span class="brand-copy">
-            <strong>STACloud</strong>
-            <span data-i18n="brandSubtitle">Trung tâm bảo trì</span>
-          </span>
-        </a>
-
-        <div class="topbar-actions">
-          <div class="status-pill" role="status" aria-live="polite">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span data-i18n="status">Đang bảo trì</span>
-          </div>
-          <div class="language-switch" role="group" aria-label="Chọn ngôn ngữ" data-i18n-aria="languageLabel">
-            <button type="button" data-lang="vi" aria-pressed="true">VI</button>
-            <span aria-hidden="true">/</span>
-            <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>STA Cloud · Status</title>
+  <link rel="icon" href="logo/iconSTACloud.png">
+  <link rel="stylesheet" href="assets/status.css">
+  <script type="module" src="assets/status.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="logo/iconSTACloud.png" alt="">STA Cloud</div>
+    <span class="subtitle" data-copy="center"></span>
+    <div class="tools">
+      <button id="lang" type="button">VI / EN</button>
+      <button id="theme" type="button"></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="copy">
+        <div id="label" class="state"></div>
+        <h1 id="title" aria-live="polite">STA Cloud</h1>
+        <p id="message"></p>
+        <div id="eta" hidden></div>
+        <div class="actions">
+          <a class="primary" href="https://portal.stacloud.eu.cc/"><span data-copy="portal"></span><span aria-hidden="true">↗</span></a>
+          <button id="refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7"/></svg><span data-copy="refresh"></span></button>
         </div>
-      </header>
-
-      <main class="maintenance-layout">
-        <section class="hero-copy" aria-labelledby="maintenance-title">
-          <p class="eyebrow" data-i18n="eyebrow">Thông báo hệ thống</p>
-          <h1 id="maintenance-title" data-i18n="title">Website đang bảo trì</h1>
-          <p class="hero-text" data-i18n="description">Chúng tôi đang nâng cấp website STACloud để mọi thứ ổn định hơn. Chúng tôi sẽ mở lại sau.</p>
-
-          <div class="hero-badges" aria-label="Thông tin bảo trì" data-i18n-aria="badgesAria">
-            <span><i class="badge-icon badge-icon-shield" aria-hidden="true"></i><span data-i18n="badgeSecurity">Dữ liệu được bảo vệ</span></span>
-            <span><i class="badge-icon badge-icon-speed" aria-hidden="true"></i><span data-i18n="badgeSpeed">Tối ưu hiệu năng</span></span>
-          </div>
-
-          <div class="notice-panel" role="note">
-            <span class="notice-bar" aria-hidden="true"></span>
-            <div>
-              <strong data-i18n="noticeTitle">Vui lòng quay lại trong ít phút nữa.</strong>
-              <p data-i18n="noticeBody">Nếu bạn đang theo dõi dịch vụ, trạng thái mới nhất sẽ được cập nhật tại đây khi website sẵn sàng.</p>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a class="portal-button" href="https://portal.stacloud.eu.cc/">
-              <span data-i18n="visitPortal">Vào Portal ngay</span>
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <span class="redirect-note"><span data-i18n="autoRedirectBefore">Tự chuyển sau</span> <b data-portal-countdown>30</b> <span data-i18n="seconds">giây</span></span>
-          </div>
-
-          <div class="community-links" aria-label="Cộng đồng STACloud" data-i18n-aria="communityAria">
-            <span class="community-caption" data-i18n="communityTitle">Kết nối cộng đồng</span>
-            <div class="community-list">
-              <a href="https://discord.gg/nq8B4JXmnm" target="_blank" rel="noopener noreferrer" aria-label="Cộng đồng Discord" data-i18n-aria="discordAria" title="Discord">
+        <div id="redirect" hidden><span></span> <button id="cancel" data-copy="cancel"></button></div>
+        <div id="warning" role="status"></div>
+        <noscript>Vui lòng bật JavaScript để xem trạng thái. Please enable JavaScript for status updates.</noscript>
+      </div>
+      <img class="art" src="assets/cloud.svg" alt="">
+    </section>
+    <div class="columns">
+      <section>
+        <h2><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span data-copy="services"></span></h2>
+        <ul id="services"></ul>
+      </section>
+      <section>
+        <h2><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span data-copy="log"></span></h2>
+        <ol id="log"></ol>
+        <div class="sync"><span id="checked" role="status"></span><button id="notify" hidden></button></div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span>© STA Cloud</span>
+    <div class="community">
+              <a href="https://discord.gg/nq8B4JXmnm" target="_blank" rel="noopener noreferrer" title="Discord">
                 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.73 5.14a18.8 18.8 0 0 0-4.64-1.43l-.56 1.15a17.4 17.4 0 0 0-5.06 0L8.9 3.71a18.8 18.8 0 0 0-4.64 1.43C1.32 9.45.53 13.66.92 17.82a18.9 18.9 0 0 0 5.7 2.9l1.22-2a12 12 0 0 1-1.9-.92l.47-.36c3.67 1.73 7.52 1.73 11.16 0l.48.36c-.61.35-1.25.66-1.91.92l1.22 2a18.9 18.9 0 0 0 5.7-2.9c.46-4.82-.79-9-3.33-12.68ZM8.46 15.3c-1.1 0-2-.99-2-2.2s.88-2.2 2-2.2 2.02.99 2 2.2c0 1.21-.89 2.2-2 2.2Zm7.08 0c-1.1 0-2-.99-2-2.2s.88-2.2 2-2.2 2.02.99 2 2.2c0 1.21-.89 2.2-2 2.2Z"/></svg>
                 <span>Discord</span>
               </a>
-              <a href="https://zalo.me/g/ekaldlnq5sqdn37lvikk" target="_blank" rel="noopener noreferrer" aria-label="Cộng đồng Zalo cho người Việt" data-i18n-aria="zaloAria" title="Zalo">
+              <a href="https://zalo.me/g/ekaldlnq5sqdn37lvikk" target="_blank" rel="noopener noreferrer" title="Zalo">
                 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M5 4.5h14a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-5 3v-3A2.5 2.5 0 0 1 2.5 16V7A2.5 2.5 0 0 1 5 4.5Z" fill="currentColor" opacity=".16"/><path d="M5 4.5h14a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-5 3v-3A2.5 2.5 0 0 1 2.5 16V7A2.5 2.5 0 0 1 5 4.5Z" stroke="currentColor" stroke-width="1.4"/><path d="M8 9h8l-8 6h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span>Zalo</span>
               </a>
-              <a href="https://m.me/j/AbaXFRAcUrDjgFCN/?send_source=gc%3Acopy_invite_link_c" target="_blank" rel="noopener noreferrer" aria-label="Nhóm chat Messenger" data-i18n-aria="messengerAria" title="Messenger">
+              <a href="https://m.me/j/AbaXFRAcUrDjgFCN/?send_source=gc%3Acopy_invite_link_c" target="_blank" rel="noopener noreferrer" title="Messenger">
                 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2C6.35 2 2 6.1 2 11.7c0 2.94 1.2 5.52 3.26 7.3V22l3.07-1.69c1.12.39 2.36.6 3.67.6 5.65 0 10-4.1 10-9.7S17.65 2 12 2Zm1.03 13.06-2.6-2.77-5.08 2.77 5.6-5.94 2.66 2.78 5.03-2.78-5.61 5.94Z"/></svg>
                 <span>Messenger</span>
               </a>
-            </div>
-          </div>
-        </section>
-
-        <section class="visual-panel" aria-label="Trạng thái bảo trì STACloud" data-i18n-aria="visualAria">
-          <div class="cloud-console">
-            <div class="console-header">
-              <div class="console-lights" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <p><span class="console-online" aria-hidden="true"></span><span data-i18n="maintenanceNode">Nút bảo trì 01</span></p>
-            </div>
-
-            <div class="console-telemetry" aria-hidden="true">
-              <span><small data-i18n="regionLabel">KHU VỰC</small><strong>VN-SGN</strong></span>
-              <span><small data-i18n="modeLabel">CHẾ ĐỘ</small><strong data-i18n="upgrade">NÂNG CẤP</strong></span>
-            </div>
-
-            <div class="logo-orbit" aria-hidden="true">
-              <img src="logo/iconSTACloud.png" alt="">
-            </div>
-
-            <div class="server-stack" aria-hidden="true">
-              <span data-label="Dịch vụ web" data-i18n-data-label="serviceWeb"></span>
-              <span data-label="Hạ tầng cloud" data-i18n-data-label="serviceCloud"></span>
-              <span data-label="Toàn vẹn dữ liệu" data-i18n-data-label="serviceData"></span>
-            </div>
-
-            <div class="progress-label">
-              <span data-i18n="websiteLabel">Website STACloud</span>
-              <strong data-i18n="maintenance">Bảo trì</strong>
-            </div>
-            <div class="progress-track" aria-hidden="true">
-              <span></span>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <section class="status-grid" aria-label="Tình trạng hiện tại" data-i18n-aria="statusAria">
-        <article class="status-card">
-          <span class="card-dot card-dot-warning" aria-hidden="true"></span>
-          <p data-i18n="site">Trang chính</p>
-          <strong data-i18n="siteState">Tạm dừng truy cập</strong>
-        </article>
-        <article class="status-card">
-          <span class="card-dot card-dot-info" aria-hidden="true"></span>
-          <p data-i18n="system">Hệ thống</p>
-          <strong data-i18n="systemState">Đang kiểm tra</strong>
-        </article>
-        <article class="status-card">
-          <span class="card-dot card-dot-ready" aria-hidden="true"></span>
-          <p data-i18n="data">Dữ liệu</p>
-          <strong data-i18n="dataState">Được bảo toàn</strong>
-        </article>
-        <article class="status-card">
-          <span class="card-dot card-dot-info" aria-hidden="true"></span>
-          <p data-i18n="updates">Cập nhật</p>
-          <strong data-i18n="updatesState">Sẽ mở lại sau</strong>
-        </article>
-      </section>
-
-      <section class="maintenance-details" aria-labelledby="maintenance-details-title">
-        <div class="details-heading">
-          <p class="eyebrow" data-i18n="progressEyebrow">Tiến trình bảo trì</p>
-          <h2 id="maintenance-details-title" data-i18n="progressTitle">Chúng tôi đang hoàn thiện từng bước</h2>
-          <p data-i18n="progressDescription">Mỗi hạng mục được kiểm tra kỹ trước khi website hoạt động trở lại.</p>
-        </div>
-
-        <ol class="maintenance-steps">
-          <li class="step-complete">
-            <span class="step-number" aria-hidden="true">01</span>
-            <div>
-              <strong data-i18n="step1">Sao lưu &amp; bảo vệ dữ liệu</strong>
-              <p data-i18n="step1Desc">Dữ liệu quan trọng đã được xác minh và bảo toàn.</p>
-            </div>
-            <span class="step-state" data-i18n="complete">Hoàn tất</span>
-          </li>
-          <li class="step-active">
-            <span class="step-number" aria-hidden="true">02</span>
-            <div>
-              <strong data-i18n="step2">Nâng cấp hạ tầng</strong>
-              <p data-i18n="step2Desc">Tối ưu tốc độ, khả năng phản hồi và độ ổn định.</p>
-            </div>
-            <span class="step-state" data-i18n="inProgress">Đang thực hiện</span>
-          </li>
-          <li>
-            <span class="step-number" aria-hidden="true">03</span>
-            <div>
-              <strong data-i18n="step3">Kiểm tra trước khi mở lại</strong>
-              <p data-i18n="step3Desc">Rà soát toàn bộ luồng truy cập trên desktop và mobile.</p>
-            </div>
-            <span class="step-state" data-i18n="next">Tiếp theo</span>
-          </li>
-        </ol>
-      </section>
-
-      <section class="assurance-strip" aria-label="Cam kết trong thời gian bảo trì" data-i18n-aria="assuranceAria">
-        <div>
-          <span class="assurance-icon assurance-lock" aria-hidden="true"></span>
-          <p><strong data-i18n="assurance1">An toàn dữ liệu</strong><span data-i18n="assurance1Desc">Các dữ liệu hiện có vẫn được bảo toàn.</span></p>
-        </div>
-        <div>
-          <span class="assurance-icon assurance-cloud" aria-hidden="true"></span>
-          <p><strong data-i18n="assurance2">Hạ tầng ổn định</strong><span data-i18n="assurance2Desc">Hệ thống đang được kiểm tra liên tục.</span></p>
-        </div>
-        <div>
-          <span class="assurance-icon assurance-refresh" aria-hidden="true"></span>
-          <p><strong data-i18n="assurance3">Cập nhật trạng thái</strong><span data-i18n="assurance3Desc">Chỉ cần tải lại trang khi chúng tôi mở cửa.</span></p>
-        </div>
-      </section>
-
-      <section class="portal-check" aria-label="Kiểm tra website chính" data-i18n-aria="portalAria">
-        <span class="portal-check-icon" aria-hidden="true"></span>
-        <p>
-          <strong data-i18n="portalTitle">Đang theo dõi website chính</strong>
-          <span id="portal-check-status"><span data-i18n="portalBefore">Sẽ tự chuyển đến portal.stacloud.eu.cc sau</span> <b data-portal-countdown>30</b> <span data-i18n="portalAfter">giây.</span></span>
-        </p>
-      </section>
-
-      <footer class="footer-line">
-        <span id="clock">Đang cập nhật thời gian...</span>
-        <span data-i18n="footerLabel">STACloud - Bảo trì</span>
-      </footer>
     </div>
-
-    <script src="assets/maintenance.js" defer></script>
-  </body>
+  </footer>
+</body>
 </html>
