@@ -6,11 +6,11 @@
   "message": null,
   "services": {
     "Website": "maintenance",
-    "Portal": "unknown",
-    "Hosting": "unknown",
-    "Database": "unknown",
-    "API": "unknown",
-    "Billing": "unknown"
+    "Portal": "operational",
+    "Hosting": "operational",
+    "Database": "degraded",
+    "API": "operational",
+    "Billing": "operational"
   },
   "timeline": []
 }
