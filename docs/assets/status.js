@@ -14,7 +14,7 @@ const copy = {
     empty: "Chưa có cập nhật nào. Trang sẽ tự kiểm tra mỗi 30 giây.",
     checked: "Đã kiểm tra lúc", updated: "Cập nhật lúc", eta: "Dự kiến hoàn tất",
     late: "Đã qua giờ dự kiến. Đang chờ thông báo mới.",
-    fallback: "Đang hiển thị bản dự phòng trên GitHub Pages. Thông tin có thể đã cũ.",
+    fallback: "Đang hiển thị bản dự phòng từ GitHub Raw. Thông tin có thể đã cũ.",
     error: "Không thể cập nhật trạng thái. Trang sẽ tự thử lại sau 30 giây.",
     stale: "Không thể làm mới. Dữ liệu bên dưới là lần kiểm tra thành công gần nhất.",
     redirect: "Tự chuyển đến Portal sau", seconds: "giây", theme: "Đổi giao diện",
@@ -31,7 +31,7 @@ const copy = {
     empty: "No updates yet. This page checks for changes every 30 seconds.",
     checked: "Last checked", updated: "Updated", eta: "Estimated completion",
     late: "The estimate has passed. Waiting for an update.",
-    fallback: "Showing the GitHub Pages backup. Information may be out of date.",
+    fallback: "Showing the GitHub Raw backup. Information may be out of date.",
     error: "Status unavailable. Retrying in 30 seconds.",
     stale: "Refresh failed. Showing the last successful check.",
     redirect: "Opening Portal in", seconds: "seconds", theme: "Toggle theme",
@@ -145,11 +145,12 @@ async function refresh() {
   try {
     let next;
     try {
-      next = await read(local ? "maintenance.json" : raw);
+      // Pages serves the validated deployment. Raw can return stale JSON with HTTP 200.
+      next = await read("maintenance.json");
       warning = null;
     } catch (error) {
       if (local || previous) throw error;
-      next = await read("maintenance.json");
+      next = await read(raw);
       warning = "fallback";
     }
     data = next;

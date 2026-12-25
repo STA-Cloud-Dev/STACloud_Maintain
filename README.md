@@ -8,7 +8,7 @@ Trang tĩnh tại https://maintain.stacloud.eu.cc/ chạy trên GitHub Pages. Kh
 2. Sửa trạng thái tổng thể và từng dịch vụ, lưu commit lên `main`. File công khai, chỉ ghi thông tin dành cho khách hàng.
 3. Kiểm tra [Actions](https://github.com/STA-Cloud-Dev/STACloud_Maintain/actions). Workflow kiểm tra cấu hình trước khi phát hành thư mục `docs/`. Nếu lỗi, sửa JSON và push lại.
 
-Trang đang mở đọc GitHub Raw mỗi 30 giây, khi quay lại tab hoặc khi bấm **Kiểm tra lại**. Bộ nhớ đệm GitHub có thể làm thay đổi xuất hiện muộn hơn. Nếu không đọc được Raw khi mở, trang dùng bản Pages và cảnh báo. Nếu đã nhận dữ liệu trực tiếp, trang giữ bản hợp lệ gần nhất khi gặp lỗi. Trạng thái do quản trị viên khai báo, trang không thăm dò máy chủ.
+Sau khi Actions triển khai thành công, trang đang mở đọc `maintenance.json` trên GitHub Pages mỗi 30 giây, khi quay lại tab hoặc khi bấm **Kiểm tra lại**. Bộ nhớ đệm GitHub có thể làm thay đổi xuất hiện muộn hơn. Nếu không đọc được Pages khi mở, trang dùng bản GitHub Raw và cảnh báo. Nếu đã nhận dữ liệu trực tiếp, trang giữ bản hợp lệ gần nhất khi gặp lỗi. Trạng thái do quản trị viên khai báo, trang không thăm dò máy chủ.
 
 | Giá trị | Ý nghĩa |
 | --- | --- |
