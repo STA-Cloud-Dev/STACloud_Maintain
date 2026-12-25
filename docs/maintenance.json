@@ -5,7 +5,7 @@
   "autoRedirect": true,
   "message": null,
   "services": {
-    "Website": "maintenance",
+    "Website": "operational",
     "Portal": "operational",
     "Hosting": "operational",
     "Database": "degraded",
